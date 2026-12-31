@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Presensi & Jurnal MA Daruttaqwa</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="logo-192.png">
+  <link rel="apple-touch-icon" href="logo-192.png">
+  <meta name="theme-color" content="#071e17">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #071e17;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- GANTI URL DI BAWAH DENGAN LINK WEB APP (/exec) KAMU -->
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbzy3GTl0vV43rO0FVLl3pgbUzkDbyuP4-ssBU_Yx39QpwFB1qWo8oBWZ2vDF_mTdxDrbw/exec" 
+    allow="camera; microphone; geolocation; fullscreen">
+  </iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('PWA Service Worker aktif'))
+          .catch((err) => console.log('Gagal daftar SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>

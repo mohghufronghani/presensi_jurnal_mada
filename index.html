@@ -23,12 +23,42 @@
       border: none;
       display: block;
     }
+    #pwaLoader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #144d3b 0%, #071e17 100%);
+    color: #f5d87e;
+    z-index: 9999;
+    transition: opacity 0.4s ease;
+  }
+  .pwa-spinner {
+    width: 42px;
+    height: 42px;
+    border: 3px solid rgba(245, 216, 126, 0.22);
+    border-top-color: #f5d87e;
+    border-radius: 50%;
+    animation: pwaSpin 0.8s linear infinite;
+  }
+  @keyframes pwaSpin {
+    to { transform: rotate(360deg); }
+  }
   </style>
 </head>
 <body>
+  <!-- Loader Ringan Emerald-Gold -->
+  <div id="pwaLoader">
+    <div class="pwa-spinner"></div>
+    <p style="margin-top:14px;font-family:sans-serif;font-size:14px;letter-spacing:0.6px;margin-bottom:0;">Memuat Aplikasi...</p>
+  </div>
+
   <!-- GANTI URL DI BAWAH DENGAN LINK WEB APP (/exec) KAMU -->
-  <iframe 
+  <iframe
     src="https://script.google.com/macros/s/AKfycbzy3GTl0vV43rO0FVLl3pgbUzkDbyuP4-ssBU_Yx39QpwFB1qWo8oBWZ2vDF_mTdxDrbw/exec" 
+    onload="const l=document.getElementById('pwaLoader'); if(l){l.style.opacity='0'; setTimeout(()=>l.remove(), 400);}"
     allow="camera; microphone; geolocation; fullscreen">
   </iframe>
 
